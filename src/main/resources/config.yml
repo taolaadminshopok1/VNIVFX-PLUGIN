@@ -1,0 +1,44 @@
+# VNIVFX Configuration (Paper/Purpur 1.21.x)
+# Supported languages: en, vi
+language: en
+
+engine:
+  # Per-viewer distance culling radius in blocks
+  view-distance: 36.0
+  # Hard ceiling on simultaneous virtual packet Display Entities globally
+  global-display-cap: 512
+  # Maximum simultaneous one-shot cinematic sessions (kills, joins, API, commands)
+  max-oneshot-sessions: 96
+  lod:
+    # Step down display slot count and particle density when MSPT exceeds this threshold
+    step-down-mspt: 42.0
+    # Pause non-essential ambient auras when MSPT exceeds this threshold
+    pause-aura-mspt: 48.0
+
+preview:
+  # Distance in blocks in front of the player for private 3D previews
+  distance: 3.0
+  # Cooldown in seconds between private previews (bypassed by vnivfx.admin)
+  cooldown-seconds: 5
+
+join:
+  # Minimum seconds between join cinematics per player
+  cooldown-seconds: 30
+
+audio:
+  enabled: true
+  master-volume: 1.0
+
+categories:
+  kill: true
+  aura: true
+  trail: true
+  join: true
+
+triggers:
+  # When true, equipped kill effects also trigger on non-player mob kills
+  kill-on-mobs: false
+
+compatibility:
+  # Reduce particle density slightly for Bedrock clients detected via Floodgate
+  bedrock-reduced-density: true

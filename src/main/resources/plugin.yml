@@ -1,0 +1,108 @@
+name: VNIVFX
+version: '${project.version}'
+main: com.vnivfx.VniVfxPlugin
+api-version: '1.21'
+description: Commercial-grade zero-GC 100% Packet-Based 3D Display and Particle VFX Engine
+authors:
+  - VNIVFX
+
+depend:
+  - packetevents
+
+softdepend:
+  - PlaceholderAPI
+  - floodgate
+  - ViaVersion
+
+libraries:
+  - org.xerial:sqlite-jdbc:3.51.3.0
+
+commands:
+  vnivfx:
+    description: VNIVFX 3D display showcase, selector GUI, preview, and admin controls
+    usage: /vnivfx [gui|preview|equip|clear|toggle|play|doctor|stats|reload]
+    aliases:
+      - vfx
+
+permissions:
+  vnivfx.use:
+    description: Access VNIVFX GUI, equip owned presets, clear slots, and toggle visibility
+    default: true
+  vnivfx.preview:
+    description: Spawn private in-world 3D previews of VFX presets
+    default: true
+  vnivfx.admin:
+    description: Full admin access for play, doctor, stats, reload, and all presets
+    default: op
+    children:
+      vnivfx.use: true
+      vnivfx.preview: true
+      vnivfx.preset.*: true
+  vnivfx.preset.*:
+    description: Access all 16 VNIVFX presets
+    default: op
+    children:
+      vnivfx.preset.void_rift: true
+      vnivfx.preset.solar_smite: true
+      vnivfx.preset.frost_shatter: true
+      vnivfx.preset.blood_eclipse: true
+      vnivfx.preset.chrono_freeze: true
+      vnivfx.preset.soul_ascension: true
+      vnivfx.preset.seraph_wings: true
+      vnivfx.preset.orbital_runes: true
+      vnivfx.preset.solar_corona: true
+      vnivfx.preset.frost_crown: true
+      vnivfx.preset.void_halo: true
+      vnivfx.preset.phantom_cloak: true
+      vnivfx.preset.prism_ribbon: true
+      vnivfx.preset.ember_wake: true
+      vnivfx.preset.frost_step: true
+      vnivfx.preset.rift_sparks: true
+  vnivfx.preset.void_rift:
+    description: Unlock VOID_RIFT kill effect
+    default: true
+  vnivfx.preset.solar_smite:
+    description: Unlock SOLAR_SMITE kill effect
+    default: op
+  vnivfx.preset.frost_shatter:
+    description: Unlock FROST_SHATTER kill effect
+    default: op
+  vnivfx.preset.blood_eclipse:
+    description: Unlock BLOOD_ECLIPSE kill effect
+    default: op
+  vnivfx.preset.chrono_freeze:
+    description: Unlock CHRONO_FREEZE kill effect
+    default: op
+  vnivfx.preset.soul_ascension:
+    description: Unlock SOUL_ASCENSION kill effect
+    default: op
+  vnivfx.preset.seraph_wings:
+    description: Unlock SERAPH_WINGS 3D wings aura
+    default: op
+  vnivfx.preset.orbital_runes:
+    description: Unlock ORBITAL_RUNES tilted crystal rings aura
+    default: op
+  vnivfx.preset.solar_corona:
+    description: Unlock SOLAR_CORONA aura
+    default: op
+  vnivfx.preset.frost_crown:
+    description: Unlock FROST_CROWN aura
+    default: op
+  vnivfx.preset.void_halo:
+    description: Unlock VOID_HALO aura
+    default: op
+  vnivfx.preset.phantom_cloak:
+    description: Unlock PHANTOM_CLOAK aura
+    default: op
+  vnivfx.preset.prism_ribbon:
+    description: Unlock PRISM_RIBBON movement trail
+    default: true
+  vnivfx.preset.ember_wake:
+    description: Unlock EMBER_WAKE movement trail
+    default: op
+  vnivfx.preset.frost_step:
+    description: Unlock FROST_STEP terrain-snapped trail
+    default: op
+  vnivfx.preset.rift_sparks:
+    description: Unlock RIFT_SPARKS movement trail
+    default: op
