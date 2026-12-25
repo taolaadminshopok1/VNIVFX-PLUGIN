@@ -1,8 +1,29 @@
+# Build outputs & packaged artifacts
 target/
+*.jar
+
+# Runtime databases, exports & model data
+*.db*
+*.csv
+models/*.json
+
+# IDE & editor files
 .idea/
 *.iml
+*.ipr
+*.iws
 .vscode/
+.classpath
+.project
+.settings/
+
+# OS & temporary junk
 .DS_Store
-*.db
-*.db-wal
-*.db-shm
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
+*~
